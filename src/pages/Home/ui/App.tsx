@@ -3,14 +3,15 @@ import { useTranslation } from 'react-i18next'
 
 import { FilterModal } from '@/components/FilterModal'
 import { SelectedFilters } from '@/components/SelectedFilters'
-import { FilterItem } from '@/shared/api/types/Filter/index'
-import filterData from '@/shared/temp/filterData.json'
+import { FilterItem } from '@/shared/api/types/Filter'
+import filterDataJson from '@/shared/temp/filterData.json'
 import { useFilterStore } from '@/store/useFilterStore'
 
 export const App = () => {
 	const { t } = useTranslation()
 
 	const [isOpen, setIsOpen] = useState(false)
+	const filterData = filterDataJson as { filterItems: FilterItem[] }
 	const filterItems: FilterItem[] = filterData.filterItems
 	const filters = useFilterStore(state => state.filters)
 
