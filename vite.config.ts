@@ -12,10 +12,10 @@ export default defineConfig(() => ({
 	server: {
 		port: 3000,
 		host: true,
-		strictPort: true
-		// hmr: {
-		// 	port: 3010
-		// }
+		strictPort: true,
+		hmr: {
+			port: 3010
+		}
 	},
 
 	plugins: [
